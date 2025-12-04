@@ -1,0 +1,501 @@
+:root{
+  --primary: #7451DE;
+  --accent: #F1257E;
+  --bg: #F7F7F7;
+  --card-bg: #FFFFFF;
+  --muted: #838383;
+  --text: #27303A;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --radius-card: 8px;
+  --gutter: 16px;
+  --font-family: 'Roboto', 'Poppins', sans-serif;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 117px;
+    background-image: url('/assets/img/background-tela-principal.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+
+.search-bar{
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    background-color: var(--card-background);
+    border-radius: 25px;
+    padding: 12px 20px;
+    box-shadow: var(--shadow);
+}
+
+.search-bar i {
+    color: var(--text-light);
+    margin-right: 10px;
+}
+
+/* avatar circular (ellipse 1 / avatar do protótipo) */
+.user-avatar{
+  width:50px;
+  height:50px;
+  object-fit:cover;
+  background:#D9D9D9;
+  box-sizing:border-box;
+}
+
+/* ---------- Tabs (Pedidos Pendentes / Pedidos Antigos) ---------- */
+.tabs{
+  display:flex;
+  gap:24px;
+  padding:12px 16px 0;
+  align-items:center;
+}
+.tab{
+  font-family:'Poppins', sans-serif;
+  font-size:16px;
+  color:#000;
+  padding-bottom:12px;
+  cursor:pointer;
+}
+.tab.small{ font-size:14px; }
+
+.header-sep{
+  height:1px;
+  background:#EBEBEB;
+  margin-top:-7px;
+  margin-left:22px;
+  margin-right:16px;
+  border-radius: 8px;
+}
+
+/* ---------- Pedido Card (estrutura baseada no protótipo) ---------- */
+.order-card{
+  width: calc(100% - 40px); /* left/right 20px conforme protótipo */
+  background:var(--card-bg);
+  border-radius:4px 4px 8px 8px;
+  margin:18px 20px;
+  box-sizing:border-box;
+  overflow:visible;
+  box-shadow:none;
+}
+
+.order-card .card-head{
+  background:#000;
+  color:#fff;
+  padding:12px 16px;
+  margin-top: 37px;
+  border-radius:4px 4px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height: 72px;
+  min-width: 393px;
+}
+.card-head .meta{
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  align-self: flex-end;
+}
+.card-head .meta .group{
+  display:flex;
+  flex-direction:column;
+}
+.card-head .meta .label{
+  font-family:var(--font-family);
+  font-size:12px;
+  color:#fff;
+}
+.card-head .meta .value{
+  font-family:var(--font-family);
+  font-size:14px;
+  color:#fff;
+}
+
+.status-badge{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  background:var(--accent);
+  color:#fff;
+  margin-left: -10px;
+  padding:8px 14px;
+  border-radius:30px;
+  margin-top: -5px;
+  width: 172px;
+  height: 34px;
+  font-family:var(--font-family);
+  font-size:12px;
+  gap: 7px;
+}
+
+/* caret expand icon (top-right of card head) */
+.card-head .caret{
+  width:28px;
+  height:28px;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  cursor: pointer;              /* necessário para indicar clique */
+  transition: transform .25s ease;
+}
+
+/* gira quando aberto */
+.card-head .caret.is-open svg {
+  transform: rotate(180deg);
+}
+
+
+
+/* ============================================================= */
+/*  ANIMAÇÃO DO CARD-BODY (SEM PERDER SEUS ESTILOS ATUAIS)       */
+/* ============================================================= */
+
+/* card body: detalhes do pedido (SEU ESTILO ORIGINAL) */
+.card-body{
+  padding:16px;
+  background:var(--card-bg);
+  min-width: 393px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-top: none;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 0px 0px 8px 8px;
+
+  overflow: hidden;
+  max-height: 1000px;
+  opacity: 1;
+  transition: 
+    max-height 560ms cubic-bezier(.2,.9,.2,1),
+    padding 300ms ease,
+    opacity 220ms ease;
+}
+
+/* estado recolhido */
+.card-body.is-collapsed{
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.card-body .steps{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:12px;
+}
+.step{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  color:#000;
+  font-family:var(--font-family);
+  font-size:12px;
+}
+.step .dot{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#F1257E; /* pink for confirmed */
+  display:inline-block;
+}
+
+.line {
+  position: absolute;
+  width: 1px;
+  height: 24px;
+  border-left: 1px dashed #000;
+  margin-top:32.5px;
+  margin-left:9.5px;
+  z-index: 1;
+}
+
+/* Detalhes do pedido list (itens) */
+.items{
+  margin-top:6px;
+  padding-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.item .thumb{
+  width:40px; height:40px;
+  border-radius:50%;
+  background:#D9D9D9; /* placeholder circle (Ellipse 2) */
+  object-fit:cover;
+  flex-shrink:0;
+}
+.item .info{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.item .info .title{
+  font-size:12px;
+  color:var(--text);
+}
+.item .info .qty{
+  font-weight:700;
+  font-size:16px;
+  color:var(--text);
+}
+.item .info .price{
+  font-size:12px;
+  color:var(--text);
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+/* delivery fee row (Group 21) */
+.delivery{
+  margin-top:8px;
+  display:flex;
+  align-items:center;
+  padding-top: 30px;
+  gap:12px;
+  color:var(--text);
+  font-size:14px;
+}
+
+.delivery svg {
+  margin-top:-22px;
+  margin-right: -8px;
+}
+
+/* ---------- Card footer black small (second black row like Rectangle 26) ---------- */
+.order-card .card-foot{
+  background:#000;
+  color:#fff;
+  padding:10px 16px;
+  border-radius:0 0 4px 4px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* ---------- Action pills that appear elsewhere (botões rosa usados no protótipo) ---------- */
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:30px;
+  background:var(--accent);
+  color:#fff;
+  font-size:12px;
+}
+
+/* ---------- "Saiu para Entrega" style (Group 48) - reuse pill style */
+.pill.delivery{ background:#F1257E; }
+
+/* ---------- Linha separadora usada dentro do card (Line 2/Line 3 from prot.) ---------- */
+.hr{
+  height:1px;
+  background:#EBEBEB;
+  margin:12px 0;
+}
+
+/* ---------- Empty state (quando não houver pedidos) ---------- */
+.empty{
+  padding:28px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.detalhes-pedido {
+
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16px;
+  color: #000000;
+
+}
+
+.bottom-nav {
+    z-index: 1000;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.5rem;
+    text-decoration: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-item.active {
+    background-color: var(--card-background);
+    color: #7451de;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item.cart {
+    background-color: var(--accent-color);
+    border-radius: 20px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+.nav-item.cart.active {
+    width: auto;
+    height: auto;
+    background-color: var(--accent-color);
+    color: #7451de;
+}
+
+.cart-count {
+    position: static;
+    background-color: white;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+
+/* Cor do ícone quando estiver ativo */
+.bottom-nav .nav-item.active img.icon {
+    filter: brightness(0) saturate(100%) invert(37%) sepia(77%) saturate(7471%) hue-rotate(247deg) brightness(89%) contrast(90%);
+}
+
+/* Cor padrão dos ícones: branco */
+.bottom-nav .nav-item img.icon {
+    filter: brightness(0) invert(1);
+    transition: 0.2s;
+}
+
+/* garante que o badge posicione relativo ao card */
+.product-card {
+    position: relative;
+    background-color: #F3F3F3
+}
+
+.cart-bubble{
+  position:relative;
+}
+.cart-bubble .count{
+  position:absolute;
+  right:-6px;
+  top:-6px;
+  width:22px;height:22px;border-radius:50%;
+  background:#fff;color:var(--accent);font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(0,0,0,0.12);
+}
+
+.tabs .tab {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  padding: 8px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabs .tab.active {
+  position: relative;
+}
+.tabs .tab::after{
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 5px;
+  height: 3px;
+  background: var(--primary, #7451DE);
+  border-radius: 4px;
+  transform-origin: center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), width 220ms cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+
+/* estado ativo: anima para visível */
+.tabs .tab.active::after{
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* 4) Status badge overlay (move above card and not push layout) */
+.order-card { position: relative; overflow: visible; }
+.status-badge {
+  position: absolute;
+  left: 24px;                 /* aligned as in protótipo */
+  top: -12px;
+  transform: none;
+  z-index: 30;
+  box-shadow: 0 8px 20px rgba(241,37,126,0.18);
+}
+
+/* 5) Fix card margins / header spacing to match other screens */
+.section { margin: 12px 12px 20px; border-radius: 14px; }
+.order-card { margin: 8px 0 16px; border-radius: 8px; }
+
+/* 6) Small-card / items spacing consistency */
+.item .thumb { width:40px; height:40px; }
+.item .info .qty {
+  font-weight:900;
+  font-size:16px;
+}
+
+/* 7) Ensure bottom-nav not overlapping content on small screens */
+.mobile-container { padding-bottom: 120px; }
+
+/* 8) Strong overrides for any stray input/button styles */
+button, input[type="button"], input[type="submit"] { font-family: inherit; }
+
+button.tab {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+}
+

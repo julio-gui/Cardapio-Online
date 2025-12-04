@@ -1,0 +1,43 @@
+/* ============================================== */
+/* =========   ESTILOS GLOBAIS (global.css)   ========= */
+/* ============================================== */
+
+/* ========= Variáveis e Estilos Globais ========= */
+:root {
+    --primary-color: #7451DE;
+    --accent-color: #F1257E;
+    --background-color: #f7f7f7;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --text-light: #6c757d;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #e0e0e0;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+}
+
+/* ========= Container Principal (Simula o celular) ========= */
+.mobile-container {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--background-color);
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 90px;
+}
+
+html { /* força barra de rolagem */
+  overflow-y: scroll;
+}

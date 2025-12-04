@@ -1,0 +1,324 @@
+/* Header da página de detalhe */
+.detail-header {
+    height: 110px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    background-image: url('/assets/img/tela-detalhamento-backgroud.png');
+}
+
+.header-icons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.header-icons a {
+    text-decoration: none;
+}
+
+.header-icons i {
+    font-size: 28px;
+    color: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.detail-product-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 8px solid white;
+    position: absolute;
+    left: 50%;
+    bottom: -100px;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Conteúdo da página de detalhe */
+.detail-content {
+    background-color: var(--card-background);
+    border-radius: 35px 35px 0 0;
+    margin-top: -30px;
+    padding: 120px 25px 30px 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.detail-content h1 {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+
+.info-tags {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tag {
+    background-color: #333;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-quantity-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.detail-price {
+    font-size: 16px;          /* tamanho do R$ */
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.detail-price .price-value {
+    font-size: 40px;          /* valor maior */
+    font-weight: inherit;     /* mantém sempre o peso do pai */
+    line-height: 1;           /* deixa visual mais encaixado */
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--background-color);
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.quantity-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+}
+
+.quantity-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.description-section, .ingredients-section {
+    margin-bottom: 25px;
+}
+
+.detail-content h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.detail-content p, .detail-content li {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.ingredients-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.ingredients-section li {
+    margin-bottom: 5px;
+}
+
+
+/* Rodapé da página de detalhe */
+.detail-footer {
+    background-color: var(--card-background);
+    padding-left: 25px;
+    padding-right: 25px;
+    border-top: 1px solid #eee;
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.total-section span:first-child {
+    font-size: 1rem;
+    color: black;
+    font-weight: 500;
+}
+
+/* ===== Colocar "Total" acima do valor ===== */
+.detail-footer .total-section {
+    display: flex;
+    flex-direction: column;   /* empilha o label acima do valor */
+    align-items: flex-start;    /* alinha o valor à direita (mesmo lugar que estava) */
+    gap: 1px;                 /* espaçamento entre label e valor */
+    margin: 0;                /* remove margens laterais que possam empurrar o layout */
+}
+
+/* label "Total" (mesma tipografia já usada) */
+.total-section .label {
+    font-size: 1rem;
+    align-self: start;
+    font-weight: 400;
+    text-transform: none;
+}
+
+.total-price {
+    font-size: 35px;
+    font-weight: 400;
+    color: var(--primary-color);
+}
+
+.add-to-cart-btn {
+    width: 361px;
+    height: 52px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #6142b8;
+}
+
+/* estilo aplicado apenas quando detalhe foi aberto a partir do carrinho */
+.add-to-cart-btn.from-cart {
+    background-color: #FFFFFF !important;
+    color: #EB0E0E !important;
+    border: 1px solid #D9D9D9 !important;
+    font-family: 'Poppins', sans-serif;
+}
+
+.add-to-cart-btn.from-cart svg,
+.add-to-cart-btn.from-cart img {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+}
+
+/* hover leve (opcional) */
+.add-to-cart-btn.from-cart:hover {
+    background-color: #FFF5F5;
+}
+
+
+/* ===== Ajustes para reposicionar Quantidade e Total no rodapé ===== */
+.detail-footer .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+.quantity-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.quantity-block .label, .total-section .label {
+    font-size: 14px;
+    color: black;
+    font-weight: 500;
+    text-transform: none;
+}
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    padding: 6px;
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+}
+.quantity-btn {
+    width: 44px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: black;
+}
+.quantity-number {
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 22px;
+    text-align: center;
+}
+
+/* garantir que no topo não haja contador (removido do HTML), mas se houver, esconda para segurança */
+.price-quantity-section .quantity-selector { display: none; }
+
+/* ===== estilo para ícone de favorito no detalhe (igual index) ===== */
+.fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.fav-icon {
+  width: 28px;     /* ajuste conforme seu ícone no index */
+  height: 28px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform .12s ease, opacity .12s ease;
+  display: block;
+}
+
+/* estado quando favoritado (aplicar via JS adicionando classe .is-fav) */
+.fav-icon.is-fav {
+  transform: scale(1.06);
+  /* se quiser trocar cor via filtro, descomente e ajuste:
+  filter: brightness(0) saturate(100%) invert(39%) sepia(71%) saturate(418%) hue-rotate(203deg) brightness(95%) contrast(85%);
+  */
+}
+
+/* pequena animação ao clicar */
+.fav-toggle:active .fav-icon {
+  transform: scale(.96);
+}

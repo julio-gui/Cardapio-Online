@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Detalhes do Prato</title>
+        
+        <link rel="stylesheet" href="/assets/css/global.css">
+        <link rel="stylesheet" href="/assets/css/style-detalhamento.css">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    </head>
+
+    <body>
+
+
+        <div class="mobile-container">
+            
+            <header class="detail-header">
+                <div class="header-icons">
+                    <a href="/index.html"><i class="fa-solid fa-arrow-left" style="cursor: pointer;"></i></a>
+                    <a href="#" class="fav-toggle" aria-label="Favoritar">
+                        <img class="fav-icon" src="/assets/icons/favorites.svg" data-fav="0" alt="Favoritar">
+                    </a>
+                </div>
+                <img src="/assets/img/prato-detalhe.png" alt="Churrasco com Legumes Grelhados" class="detail-product-image">
+            </header>
+
+            <main class="detail-content">
+                <h1>Churrasco com Legumes Grelhados</h1>
+                
+                <div class="info-tags">
+                    <div class="tag">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>30 minutos</span>
+                    </div>
+                    <div class="tag">
+                        <img src="/assets/icons/star_24dp_1F1F1F.svg"></i>
+                        <span>4.3</span>
+                    </div>
+                </div>
+
+                <div class="price-quantity-section">
+                    <span class="detail-price">
+                        R$ <span class="price-value">28,00</span>
+                    </span>
+                </div>
+
+                <div class="description-section">
+                    <h2>Descrição</h2>
+                    <p>Um prato robusto com carnes variadas grelhadas, acompanhado de legumes tostados na brasa.</p>
+                </div>
+
+                <div class="ingredients-section">
+                    <h2>Ingredientes</h2>
+                    <ul>
+                            <li>150g de picanha ou contra-filé</li>
+                            <li>1 linguiça toscana</li>
+                            <li>½ cebola</li>
+                            <li>½ pimentão</li>
+                            <li>½ abobrinha</li>
+                            <li>Sal grosso</li>
+                        </ul>
+                </div>
+
+            </main>
+            
+            <footer class="detail-footer">
+                
+                <div class="footer-top">
+                    <div class="quantity-block">
+                        <span class="label">Quantidade</span>
+                        <div class="quantity-selector">
+                        <button class="quantity-btn">
+                            <svg width="14" height="2" viewBox="0 0 14 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 2H1C0.45 2 0 1.55 0 1C0 0.45 0.45 0 1 0H13C13.55 0 14 0.45 14 1C14 1.55 13.55 2 13 2Z" fill="#1F1F1F"/>
+                            </svg>
+                        </button>
+                        <span class="quantity-number">1</span>
+                        <button class="quantity-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 13H13V18C13 18.55 12.55 19 12 19C11.45 19 11 18.55 11 18V13H6C5.45 13 5 12.55 5 12C5 11.45 5.45 11 6 11H11V6C11 5.45 11.45 5 12 5C12.55 5 13 5.45 13 6V11H18C18.55 11 19 11.45 19 12C19 12.55 18.55 13 18 13Z" fill="#1F1F1F"/>
+                            </svg>
+                        </button>
+
+                    </div>
+                    </div>
+                    <div class="total-section">
+                        <span class="label">Total</span>
+                        <span class="total-price">R$ 56,00</span>
+                    </div>
+                </div>
+            
+                <button class="add-to-cart-btn">
+                    <img src="/assets/icons/add.svg"></img>
+                    Adicionar ao carrinho
+                </button>
+            </footer>
+
+        </div>
+
+    </body>
+
+    <script src="/assets/js/detalhamento.js"></script>
+
+</html>
